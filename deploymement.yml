@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: awsdemo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: awsdemo
+  template:
+    metadata:
+      labels:
+        app: awsdemo
+    spec:
+      containers:
+        - name: awsdemo
+          image: <ECR-URL>/awsdemo:latest
+          ports:
+            - containerPort: 8080
